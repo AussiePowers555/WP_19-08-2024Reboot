@@ -1,0 +1,29 @@
+# fly.toml app configuration file generated for whitepointer-rental on 2025-07-31T00:00:00Z
+
+app = "whitepointer-rental"
+primary_region = "syd"
+
+[build]
+
+[env]
+  PORT = "8080"
+  NODE_ENV = "production"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "whitepointer_data"
+  destination = "/app/data"
+
+[machine]
+  memory = 512
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512
